@@ -1,0 +1,20 @@
+workflows:
+  android-workflow:
+    name: Android Debug Build
+    max_build_duration: 60
+    environment:
+      vars:
+        PACKAGE_NAME: "com.example.app"
+    scripts:
+      - name: Check project files
+        script: |
+          ls -la
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            echo "Gradle wrapper not found in root"
+            exit 1
+          fi
+    artifacts:
+      - app/build/outputs/**/*.apk
